@@ -12,15 +12,27 @@ public class Movie implements Comparable<Movie> {
         currentSortMode = sortMode;
     }
 
-    private String title;
-    private int releaseYear;
+    private String name;
+    private int year;
+
     private String description;
     private Director director;
 
     public String getTitle() {
-        return title;
+        return name;
     }
 
+    public int getReleaseYear() {
+        return year;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Director getDirector() {
+        return director;
+    }
 
     @Override
     public int compareTo(Movie otherMovie) {
@@ -29,12 +41,12 @@ public class Movie implements Comparable<Movie> {
         }
 
         if (currentSortMode == SORT_BY_RELEASE_YEAR) {
-            return compareInts(this.releaseYear, otherMovie.releaseYear);
+            return compareInts(this.year, otherMovie.year);
         }
 
         if (currentSortMode == SORT_BY_TITLE) {
-            String thisTitleLower = toLowerSafe(this.title);
-            String otherTitleLower = toLowerSafe(otherMovie.title);
+            String thisTitleLower = toLowerSafe(this.name);
+            String otherTitleLower = toLowerSafe(otherMovie.name);
             return thisTitleLower.compareTo(otherTitleLower);
         }
 
@@ -75,6 +87,7 @@ public class Movie implements Comparable<Movie> {
             movieDescription = description;
         }
 
-        return String.format("%s (%d) | %s | Director: %s", title, releaseYear, movieDescription, directorFullName);
+        return String.format("%s (%d) | %s | Director: %s",
+                name, year, movieDescription, directorFullName);
     }
 }
