@@ -2,7 +2,7 @@ package task2.utils;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import task1.models.MovieLibrary;
+import task2.models.MovieLibrary;
 
 import java.io.IOException;
 import java.nio.file.Files;

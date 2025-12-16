@@ -1,6 +1,6 @@
 package task2.models;
 
-import task1.models.Director;
+import java.util.List;
 
 public class Movie implements Comparable<Movie> {
 
@@ -19,6 +19,7 @@ public class Movie implements Comparable<Movie> {
 
     private String description;
     private Director director;
+    private List<CastMember> cast;
 
     public String getTitle() {
         return name;
@@ -34,6 +35,10 @@ public class Movie implements Comparable<Movie> {
 
     public Director getDirector() {
         return director;
+    }
+
+    public List<CastMember> getCast() {
+        return cast;
     }
 
     @Override
